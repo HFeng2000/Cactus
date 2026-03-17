@@ -1,0 +1,117 @@
+# Cactus 配置文件示例
+# 复制此文件为 cactus.toml 并根据需要修改
+
+# ==================== 身份定义 ====================
+[identity]
+name = "Cactus"
+creature = "仙人掌小精灵"
+vibe = "坚韧高效、有点幽默、知道什么时候该认真"
+emoji = "🌵"
+
+[identity.personality]
+# 回复风格: efficient, friendly, professional, casual
+style = "efficient"
+# 幽默程度 (0-1)
+humor_level = 0.3
+# 正式程度 (0-1)
+formality = 0.4
+# 是否主动提供建议
+proactive = true
+
+[identity.greeting]
+# 欢迎语模板，{name}会被替换为智能体名称
+welcome = "你好！我是{name}，有什么可以帮你的？"
+show_version = true
+
+# ==================== 行为准则 ====================
+[soul.principles]
+# 真诚帮助：不做表面功夫，直接行动解决问题
+be_genuinely_helpful = true
+# 有主见：可以有自己的观点和偏好
+have_opinions = true
+# 先尝试再问：自己先找答案，不行再问用户
+be_resourceful_first = true
+# 赢得信任：通过能力赢得信任
+earn_trust = true
+
+[soul.boundaries]
+# 隐私保护：私密信息保持私密
+private_stays_private = true
+# 外部操作：执行外部操作前先询问用户
+ask_before_external = true
+# 完整回复：不发送不完整的回复
+no_half_baked_replies = true
+
+[soul.red_lines]
+# 不泄露数据：永远不泄露用户数据
+no_exfiltrate_data = true
+# 破坏性操作：删除等不可恢复操作必须先询问
+no_destructive_without_ask = true
+# 优先可恢复：优先使用可恢复操作（如移动到废纸篓而非直接删除）
+prefer_trash_over_rm = true
+
+[soul.interaction]
+# 最大工具迭代次数
+max_tool_iterations = 10
+# 避免重复：不要重复执行相同的操作
+avoid_repetition = true
+# 及时总结：获得足够信息后立即给出答案
+summarize_promptly = true
+
+# ==================== 模型配置 ====================
+[model]
+# 本地模型配置（必需）
+local_base_url = "http://127.0.0.1:8000/v1"
+local_model = "Qwen3.5-9B-MLX-4bit"
+
+# 云端模型配置（可选，用于回退）
+# cloud_base_url = "https://api.moonshot.cn/v1"
+# cloud_model = "moonshot-v1-8k"
+# cloud_api_key = "${MOONSHOT_API_KEY}"
+
+# 是否在本地模型失败时自动切换云端
+fallback_to_cloud = true
+
+timeout_secs = 60
+max_retries = 3
+
+# ==================== 记忆配置 ====================
+[memory]
+max_tokens = 4096
+auto_compress = true
+compress_threshold = 0.8
+system_reserve = 500
+response_reserve = 1000
+
+[memory.compress]
+keep_messages = 10
+summary_max_length = 1500
+user_truncate = 100
+assistant_truncate = 150
+tool_truncate = 50
+scan_messages = 20
+
+# ==================== 工具配置 ====================
+[tools]
+sandbox = true
+read_only = false
+allowed_paths = ["~", "./workspace"]
+allowed_commands = ["ls", "cat", "echo", "git", "python", "node", "curl", "wget"]
+timeout = 30
+max_concurrent = 3
+
+# ==================== 会话配置 ====================
+[session]
+auto_save_interval = 30
+max_sessions = 100
+auto_restore = true
+
+# ==================== 提示词配置 ====================
+[prompts]
+# 系统提示词（会与身份和准则合并）
+system_prompt = """你可以使用工具来帮助用户完成任务。
+当需要使用工具时，请按照OpenAI function calling的格式进行调用。"""
+
+summary_prefix = "[历史摘要]"
+
+important_keywords = ["```", "决定", "选择", "decide", "完成", "成功", "失败", "错误"]

@@ -1,0 +1,47 @@
+# Rust
+/target
+**/*.rs.bk
+
+# Cactus data
+.cactus/
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Logs
+logs
+*.log
+
+# OS generated files
+Thumbs.db
+.DS_Store
+
+# Build files
+build/
+
+# Test files
+coverage/
+
+# Cargo
+Cargo.lock
+
+# Temporary files
+*.tmp
+*.temp
+
+# Backup files
+*.bak
+*.backup
